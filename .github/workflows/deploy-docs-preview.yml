@@ -42,7 +42,9 @@ jobs:
           cache: 'pnpm'
 
       - name: 📥 Install workspace deps
-        run: pnpm install --frozen-lockfile
+        # Lifecycle scripts are disabled so that PR-controlled package manifests
+        # cannot execute arbitrary code during installation.
+        run: pnpm install --frozen-lockfile --ignore-scripts
 
       - name: ▲ C15T Docs Preview (Deploy + PR Comment)
         id: c15t
